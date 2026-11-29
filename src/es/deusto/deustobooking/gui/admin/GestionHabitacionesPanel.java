@@ -1,27 +1,37 @@
-	package es.deusto.deustobooking.gui.admin;
+
+package es.deusto.deustobooking.gui.admin;
 
 import es.deusto.deustobooking.gui.EstiloVentanas;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.sql.SQLException;
+import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
 import es.deusto.deustobooking.obj.Habitacion;
+import es.deusto.deustobooking.db.ConexionBD;
+import es.deusto.deustobooking.db.HabitacionesDAO;
 
 public class GestionHabitacionesPanel extends JPanel {
-	
-	private static final long serialVersionUID = 1L;
+
+    private static final long serialVersionUID = 1L;
+    private DefaultTableModel modelo;
+    private JTable tabla;
+    private JComboBox<String> comboTipo;
+    private JComboBox<String> comboEstado;
 
     public GestionHabitacionesPanel() {
 
-    	setLayout(new BorderLayout(0, 8));
+        setLayout(new BorderLayout(0, 8));
 
         //Le he pedido ayuda a la IA para organizar mejor esta parte y recomienda crear un panel para poder tener el titulo y los filtros en una misma zona
         JPanel superior = new JPanel(new BorderLayout(0, 8));
@@ -31,18 +41,20 @@ public class GestionHabitacionesPanel extends JPanel {
         superior.add(titulo, BorderLayout.NORTH);
         superior.add(crearFiltros(), BorderLayout.SOUTH);
 
-        add(superior, BorderLayout.NORTH); 
+        add(superior, BorderLayout.NORTH);
+
         crearTabla();
         crearBotones();
-        }
-    
+    }
+
     private JPanel crearFiltros() {
-    	JPanel filtros = new JPanel(new FlowLayout(FlowLayout.LEFT));
-    	
-    	JLabel labelTipo = new JLabel("Tipo :");
-    	
-    	 //Tipos de habitación
-        JComboBox<String> comboTipo = new JComboBox<>(new String[] {
+
+        JPanel filtros = new JPanel(new FlowLayout(FlowLayout.LEFT));
+
+        JLabel labelTipo = new JLabel("Tipo :");
+        JLabel labelEstado = new JLabel("Estado :");
+
+        comboTipo = new JComboBox<>(new String[] {
             "Todos",
             "Individual",
             "Doble estándar",
@@ -50,75 +62,129 @@ public class GestionHabitacionesPanel extends JPanel {
             "Suite"
         });
 
-        //Estados de las habitaciones
-        JComboBox<String> comboEstado = new JComboBox<>(new String[] {
+        comboEstado = new JComboBox<>(new String[] {
             "Todas",
             "Activa",
-            "Mantenimiento",
             "Inactiva"
+        });
+
+        comboTipo.addActionListener(e -> {
+            cargarHabitaciones();
+        });
+
+        comboEstado.addActionListener(e -> {
+            cargarHabitaciones();
         });
 
         filtros.add(labelTipo);
         filtros.add(comboTipo);
+        filtros.add(labelEstado);
         filtros.add(comboEstado);
-        
+
         return filtros;
     }
-    
+
     private void crearTabla() {
 
-        String columnas[] = {
+        String[] columnas = {
             "Nº", "Tipo", "Cap.", "Precio/Noche", "Estado"
         };
 
-        Habitacion[] habitaciones = {
-            new Habitacion(101, "Doble estándar", 2, 120, true),
-            new Habitacion(102, "Doble estándar", 2, 120, true),
-            new Habitacion(201, "Doble superior", 2, 145, true),
-            new Habitacion(301, "Suite", 3, 190, false)
-        };
+        modelo = new DefaultTableModel(columnas, 0);
 
-        DefaultTableModel modelo = new DefaultTableModel(columnas, 0);
+        tabla = new JTable(modelo);
 
-        for (Habitacion h : habitaciones) {
-
-            Object[] fila = {
-                h.getNumero(),
-                h.getTipo(),
-                h.getCapacidad(),
-                h.getPrecioNoche(),
-                //si la disponibilidad esta a true se muestra "activa", si no se muestra "No disponible"
-                h.isDisponible() ? "Activa" : "No disponible"
-            };
-
-            modelo.addRow(fila);
-        }
-
-        JTable tabla = new JTable(modelo);
         EstiloVentanas.prepararTabla(tabla);
 
+        tabla.setDefaultEditor(Object.class, null);
+
         add(new JScrollPane(tabla), BorderLayout.CENTER);
+
+        cargarHabitaciones();
     }
-    
 
-	private void crearBotones() {
-	
-	    JPanel botones = EstiloVentanas.crearBarraBotones();
-	
-	    JButton botonNueva = new JButton("Nueva");
-	    JButton botonEditar = new JButton("Editar");
-	    JButton botonBaja = new JButton("Dar de baja");
-	    JButton botonActualizar = new JButton("Actualizar");
-	
-	    botones.add(botonNueva);
-	    botones.add(botonEditar);
-	    botones.add(botonBaja);
-	    botones.add(botonActualizar);
-	
-	    add(botones, BorderLayout.SOUTH);
-	}
+    private void cargarHabitaciones() {
 
-    
-    
+        ConexionBD conexionBD = new ConexionBD();
 
+        try {
+
+            conexionBD.initBD("resources/db/deustobooking.db");
+
+            HabitacionesDAO habDAO =
+                    new HabitacionesDAO(conexionBD.getConnection());
+
+            List<Habitacion> habitaciones =
+                    habDAO.obtenerHabitaciones();
+
+            String tipoSeleccionado = (String) comboTipo.getSelectedItem();
+            String estadoSeleccionado = (String) comboEstado.getSelectedItem();
+
+            modelo.setRowCount(0);
+
+            for (Habitacion h : habitaciones) {
+
+                if (!tipoSeleccionado.equals("Todos")
+                        && !h.getTipo().startsWith(tipoSeleccionado)) {
+                    continue;
+                }
+
+                if (estadoSeleccionado.equals("Activa")
+                        && !h.isDisponible()) {
+                    continue;
+                }
+
+                if (estadoSeleccionado.equals("Inactiva")
+                        && h.isDisponible()) {
+                    continue;
+                }
+
+                Object[] fila = {
+                    h.getNumero(),
+                    h.getTipo(),
+                    h.getCapacidad(),
+                    h.getPrecioNoche(),
+                    h.isDisponible() ? "Activa" : "Inactiva"
+                };
+
+                modelo.addRow(fila);
+            }
+
+        } catch (ClassNotFoundException | SQLException e) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Error al cargar las habitaciones: " + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+
+        } finally {
+
+            try {
+                conexionBD.closeBD();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    private void crearBotones() {
+
+        JPanel botones = EstiloVentanas.crearBarraBotones();
+
+        JButton botonNueva = new JButton("Nueva");
+        JButton botonEditar = new JButton("Editar");
+        JButton botonBaja = new JButton("Dar de baja");
+        JButton botonActualizar = new JButton("Actualizar");
+
+        botonActualizar.addActionListener(e -> {
+            cargarHabitaciones();
+        });
+
+        botones.add(botonNueva);
+        botones.add(botonEditar);
+        botones.add(botonBaja);
+        botones.add(botonActualizar);
+
+        add(botones, BorderLayout.SOUTH);
+    }
 }

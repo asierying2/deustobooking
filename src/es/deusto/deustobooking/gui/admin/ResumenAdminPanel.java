@@ -59,6 +59,8 @@ public class ResumenAdminPanel extends JPanel {
 
         tabla = new JTable(filas, columnas);
         EstiloVentanas.prepararTabla(tabla);
+        tabla.setAutoCreateRowSorter(true);
+        tabla.setDefaultEditor(Object.class, null);
         actualizarContador();
 
         botonVer = new JButton("Ver reserva");
@@ -93,7 +95,7 @@ public class ResumenAdminPanel extends JPanel {
         add(centro, BorderLayout.CENTER);
 
         JPanel botones = EstiloVentanas.crearBarraBotones();
-        // Margen inferior para subir los botones (ajusta el 15 a tu gusto)
+        // Margen inferior para subir los botones 
         botones.setBorder(BorderFactory.createEmptyBorder(0, 0, 15, 0));
 
         botones.add(botonVer);
@@ -112,6 +114,14 @@ public class ResumenAdminPanel extends JPanel {
 
         String id = (String) tabla.getValueAt(fila, COL_RESERVA);
         String actual = (String) tabla.getValueAt(fila, COL_MOVIMIENTO);
+        
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                "¿Confirmar el cambio de estado?",
+                "Confirmación", JOptionPane.YES_NO_OPTION);
+
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
 
         if (CANCELACION.equals(actual)) {
             // Restaurar: recuperamos el estado guardado (o el de por defecto)

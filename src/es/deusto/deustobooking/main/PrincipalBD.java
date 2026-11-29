@@ -1,4 +1,6 @@
 package es.deusto.deustobooking.main;
+import es.deusto.deustobooking.db.ReservaDAO;
+import es.deusto.deustobooking.obj.Reserva;
 
 import java.sql.SQLException;
 
@@ -27,6 +29,24 @@ public class PrincipalBD {
             }
 
             System.out.println(habDAO.obtenerHabitaciones());
+
+            ReservaDAO reservaDAO = new ReservaDAO(conexionBd.getConnection());
+            conexionBd.getConnection().setAutoCommit(false);
+
+            try {
+                Reserva r = new Reserva("PRUEBA-01", "Cliente prueba",
+                        101, "2026-12-10", "2026-12-12", false);
+
+                reservaDAO.anadirReserva(r);
+
+                System.out.println("Reservas: " + reservaDAO.obtenerReservas().size());
+                System.out.println("Cancelar: " + reservaDAO.cambiarEstadoReserva("PRUEBA-01", true));
+                System.out.println("Restaurar: " + reservaDAO.cambiarEstadoReserva("PRUEBA-01", false));
+                System.out.println("Borrar: " + reservaDAO.borrarReserva("PRUEBA-01"));
+            } finally {
+                conexionBd.getConnection().rollback();
+                conexionBd.getConnection().setAutoCommit(true);
+            }
 
         } catch (ClassNotFoundException | SQLException e) {
             e.printStackTrace();

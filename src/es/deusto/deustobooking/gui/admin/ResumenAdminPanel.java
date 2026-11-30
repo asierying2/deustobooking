@@ -124,7 +124,7 @@ public class ResumenAdminPanel extends JPanel {
         }
 
         if (CANCELACION.equals(actual)) {
-            // Restaurar: recuperamos el estado guardado (o el de por defecto)
+            // Restaurar: recuperamos el estado guardado
             String previo = estadoAnterior.remove(id);
             tabla.setValueAt(previo != null ? previo : ESTADO_POR_DEFECTO, fila, COL_MOVIMIENTO);
         } else {
@@ -147,15 +147,28 @@ public class ResumenAdminPanel extends JPanel {
 
     private void actualizarContador() {
 
-        int activas = 0;
-
-        for (int i = 0; i < tabla.getRowCount(); i++) {
-            if (!CANCELACION.equals(tabla.getValueAt(i, COL_MOVIMIENTO))) {
-                activas++;
-            }
-        }
+        //Empezamos en la linea 0
+        int activas = contarActivasR(0);
 
         contador.setText("Reservas activas: " + activas);
+    }
+
+    //Contador recursivo de las reservas activas
+    private int contarActivasR(int fila) {
+
+        // Caso base si ya no queda nada por contar
+        if (fila >= tabla.getRowCount()) {
+            return 0;
+        }
+
+        // 1 si fila activa, sino 0, si está cancelada
+        int estaFila = 0;
+        if (!CANCELACION.equals(tabla.getValueAt(fila, COL_MOVIMIENTO))) {
+            estaFila = 1;
+        }
+
+        
+        return estaFila + contarActivasR(fila + 1);
     }
 
 }

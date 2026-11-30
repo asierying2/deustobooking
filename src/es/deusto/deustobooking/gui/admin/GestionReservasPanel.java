@@ -38,13 +38,13 @@ public class GestionReservasPanel extends JPanel {
  // Datos de ejemplo
     private Reserva[] reservas = {
         new Reserva("DB-1042", "Ana García", 101,
-                "15/10/2026", "18/10/2026", false),
+                "15/10/2026", "18/10/2026", "Confirmada"),
 
         new Reserva("DB-1043", "Iker Pérez", 201,
-                "16/10/2026", "19/10/2026", false),
+                "16/10/2026", "19/10/2026", "Confirmada"),
 
         new Reserva("DB-1044", "Leire Ruiz", 102,
-                "17/10/2026", "20/10/2026", true)
+                "17/10/2026", "20/10/2026", "Cancelada")
     };
 
     public GestionReservasPanel() {
@@ -166,8 +166,7 @@ public class GestionReservasPanel extends JPanel {
 	            LocalDate salida = LocalDate.parse(
 	                    r.getFechaSalida(), FORMATO_FECHA);
 	
-	            String estado =
-	                    r.isCancelada() ? "Cancelada" : "Confirmada";
+	            String estado = r.getEstado();
 	
 	            if (!salida.isAfter(desde) || entrada.isAfter(hasta)) {
 	                continue;

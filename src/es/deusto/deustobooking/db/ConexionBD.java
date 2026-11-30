@@ -1,4 +1,3 @@
-
 package es.deusto.deustobooking.db;
 
 import java.sql.Connection;

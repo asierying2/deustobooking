@@ -135,6 +135,11 @@ public class RegisterWindow extends JFrame {
             }
         });
 
+        cancelButton.addActionListener(e -> {
+            new LoginWindow();
+            dispose();
+        });
+
         buttonPanel.add(generarButton);
         buttonPanel.add(iniSeButton);
         buttonPanel.add(createAccButton);

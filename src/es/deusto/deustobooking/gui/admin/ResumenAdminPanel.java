@@ -167,7 +167,7 @@ public class ResumenAdminPanel extends JPanel {
             estaFila = 1;
         }
 
-        
+        // Caso recursivo para contar también el resto de filas mas la ya seleccionada
         return estaFila + contarActivasR(fila + 1);
     }
 

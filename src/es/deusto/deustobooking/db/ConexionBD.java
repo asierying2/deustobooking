@@ -35,7 +35,7 @@ public class ConexionBD {
 
         String sql = "CREATE TABLE IF NOT EXISTS Habitacion ("
                 + "numero INTEGER PRIMARY KEY,"
-                + "idHotel INTEGER NOT NULL,"
+                + "idHotel INTEGER,"
                 + "tipo TEXT,"
                 + "capacidad INTEGER,"
                 + "precioNoche REAL,"

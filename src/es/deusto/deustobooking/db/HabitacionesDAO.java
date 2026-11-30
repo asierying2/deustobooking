@@ -17,8 +17,8 @@ public class HabitacionesDAO {
     }
 
     public void insertarHabitacion(Habitacion h) throws SQLException {
-
-        String sql = "INSERT INTO Habitacion VALUES (?, ?, ?, ?, ?);";
+    	
+    	String sql = "INSERT INTO Habitacion (numero, tipo, capacidad, precioNoche, disponible) VALUES (?, ?, ?, ?, ?);";
 
         try (PreparedStatement ps = con.prepareStatement(sql)) {
 

@@ -189,7 +189,7 @@ public class OcupacionPanel extends JPanel {
                         day.format(fmt),
                         occupied,
                         available,
-                        Math.round(percentage) + " %",
+                        Math.round(percentageTemp) + " %",
                 });
 
                 totalNights += occupied;
@@ -217,6 +217,7 @@ public class OcupacionPanel extends JPanel {
     private void exportarInforme() {
         if (model.getRowCount() == 0) {
             JOptionPane.showMessageDialog(this, "No se ha actualizado los datos o no ha realizado la búsqueda.\nPulse ACTUALIZAR para realizar una búsqueda", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
         }
 
         // Here to create report, asks user where to save the file before continuing:

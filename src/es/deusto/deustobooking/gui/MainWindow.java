@@ -16,6 +16,7 @@ import javax.swing.SwingConstants;
 
 import es.deusto.deustobooking.gui.admin.AdminWindow;
 import es.deusto.deustobooking.gui.loginui.LoginWindow;
+import es.deusto.deustobooking.obj.TipoUsuario;
 
 public class MainWindow extends JFrame {
     @Serial
@@ -36,12 +37,12 @@ public class MainWindow extends JFrame {
 
         botonAdmin.addActionListener(e -> {
             dispose();
-            new AdminWindow().setVisible(true);
+            new LoginWindow(TipoUsuario.ADMIN_HOTEL);
         });
 
         botonCliente.addActionListener(e -> {
             dispose();
-            new LoginWindow();
+            new LoginWindow(TipoUsuario.USUARIO);
         });
 
         

@@ -1,6 +1,9 @@
 package es.deusto.deustobooking.gui.loginui;
 
 import es.deusto.deustobooking.gui.EstiloVentanas;
+import es.deusto.deustobooking.gui.MainWindow;
+import es.deusto.deustobooking.gui.admin.AdminWindow;
+import es.deusto.deustobooking.obj.TipoUsuario;
 
 import javax.swing.*;
 import java.awt.*;
@@ -11,19 +14,25 @@ public class LoginWindow extends JFrame {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    public LoginWindow() {
+    // Datos del administrador (importante, solo se podrá acceder con estos datos a la pestaña de admin)
+    private static final String ADMIN_CORREO = "admin@gmail.com";
+    private static final String ADMIN_CONTRASENA = "admin";
 
-        JPanel contenido = EstiloVentanas.prepararVentana(this, "Iniciar sesión");
+    
+    public LoginWindow() {
+        this(TipoUsuario.USUARIO);
+    }
+
+    public LoginWindow(TipoUsuario tipo) {
+
+        String titulo = "Iniciar sesión";
+        if (tipo == TipoUsuario.ADMIN_HOTEL) {
+            titulo = "Iniciar sesión (Administrador)";
+        }
+
+        JPanel contenido = EstiloVentanas.prepararVentana(this, titulo);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-
-
-        /* Suggestion from ChatGPT: for the layout we want from drafts, we need to use GridBagLayout
-        * that creates an invisible, flexible grid (similar to GridLayout, but flexible size)
-        * and GridBagConstraints that controls that layout and the components inside them
-        * GridBagLayout indirectly supports insets (spacing around components in grid cells
-        * through GridBagConstraints), while GridLayout forces components to fill the whole grid
-        */
         JPanel loginPanel = new JPanel(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
         JPanel buttonPanel = EstiloVentanas.crearBarraBotones();
@@ -38,12 +47,9 @@ public class LoginWindow extends JFrame {
         JButton registerButton = new JButton("Registrar...");
         JButton cancelButton = new JButton("Cancelar");
 
-        // Properties of generic GridBagConstraints: insets -> spacing between components
-        // Anchor -> placement of the component inside grid
         c.insets = new Insets(5, 5, 5, 5);
         c.anchor = GridBagConstraints.WEST;
 
-        // Username/Email in 0, 0
         c.gridx = 0;
         c.gridy = 0;
         loginPanel.add(nameField, c);
@@ -55,17 +61,31 @@ public class LoginWindow extends JFrame {
         c.gridx = 0;
         c.gridy = 1;
         loginPanel.add(passwordLabel, c);
-        
+
         c.gridx = 1;
         c.gridy = 1;
         loginPanel.add(password, c);
 
-        // Functionality of the buttons
         loginButton.addActionListener(new ActionListener() {
 
             @Override
             public void actionPerformed(ActionEvent e) {
-//                if (nameEmail.getText().equals(""));
+
+                String correo = nameEmail.getText().trim();
+                String contrasena = new String(password.getPassword());
+
+                if (tipo == TipoUsuario.ADMIN_HOTEL) {
+
+                    
+                    if (correo.equals(ADMIN_CORREO) && contrasena.equals(ADMIN_CONTRASENA)) {
+                        dispose();
+                        new AdminWindow().setVisible(true);
+                    } else {
+                        JOptionPane.showMessageDialog(LoginWindow.this, "Correo o contraseña incorrectos", "Error", JOptionPane.ERROR_MESSAGE);
+                        password.setText("");
+                    }
+
+                }
             }
         });
 
@@ -73,19 +93,25 @@ public class LoginWindow extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 new RegisterWindow();
+                dispose();
             }
         });
 
         cancelButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.exit(0);
-//                dispose();            When we have a functionality on the interface
+                dispose();
+                new MainWindow();
             }
         });
 
         buttonPanel.add(loginButton);
-        buttonPanel.add(registerButton);
+
+        
+        if (tipo == TipoUsuario.USUARIO) {
+            buttonPanel.add(registerButton);
+        }
+
         buttonPanel.add(cancelButton);
 
         contenido.add(loginPanel, BorderLayout.CENTER);

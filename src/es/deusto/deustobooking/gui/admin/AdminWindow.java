@@ -2,30 +2,22 @@ package es.deusto.deustobooking.gui.admin;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
-import java.awt.CardLayout;
+import javax.swing.*;
 
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
-import javax.swing.JButton;
 import es.deusto.deustobooking.gui.loginui.LoginWindow;
 
 public class AdminWindow  extends JFrame{
 
 	private static final long serialVersionUID = 1L;
-	private CardLayout cardLayout;
-	private JPanel panelCentral;
 	
 	public AdminWindow() {
 		setTitle("DeustoBooking - Administrador");
 		setSize(640, 480);
 		setLocationRelativeTo(null);
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
-		
-		crearMenu();
+
 		crearPaneles();
-		
-	};
+	}
 	
 	public static void main(String[] args) {
 		
@@ -35,64 +27,51 @@ public class AdminWindow  extends JFrame{
         });
 		
 	}
-	
+
 	private void crearPaneles() {
+		JTabbedPane pestanas = new JTabbedPane();
 
-	    cardLayout = new CardLayout();
-	    panelCentral = new JPanel(cardLayout);
+		pestanas.addTab("Resumen", new ResumenAdminPanel());
+		pestanas.addTab("Habitaciones", new GestionHabitacionesPanel());
+		pestanas.addTab("Reservas", new GestionReservasPanel());
+		pestanas.addTab("Ocupación", new OcupacionPanel());
 
-	    panelCentral.add(new ResumenAdminPanel(), "Resumen");
-	    panelCentral.add(new GestionHabitacionesPanel(), "Habitaciones");
-	    panelCentral.add(new GestionReservasPanel(), "Reservas");
-	    panelCentral.add(new OcupacionPanel(), "Ocupacion");
+		add(pestanas, BorderLayout.CENTER);
 
-	    add(panelCentral, BorderLayout.CENTER);
+//		cardLayout.show(panelCentral, "Resumen");
+		JButton botonCerrarSesion = new JButton("Cerrar sesión");
+		botonCerrarSesion.addActionListener(e -> {
+			int r = JOptionPane.showConfirmDialog(this, "¿Cerrar sesión?",
+					"Confirmar", JOptionPane.YES_NO_OPTION);
+			if (r == JOptionPane.YES_OPTION) {
+				new LoginWindow().setVisible(true);
+				dispose();
+			}
+		});
 
-	    cardLayout.show(panelCentral, "Resumen");
+		JPanel barra = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
+		barra.setOpaque(false);
+		barra.add(botonCerrarSesion);
+		barra.setMaximumSize(barra.getPreferredSize());
+
+		barra.setAlignmentX(1.0f);
+		barra.setAlignmentY(0.0f);
+		pestanas.setAlignmentX(1.0f);
+		pestanas.setAlignmentY(0.0f);
+
+		// To align the button and the tabs aesthetically, the AI suggested using OverlayLayout
+		// that stacks the paint of the components
+		JPanel contenedor = new JPanel() {
+			@Override
+			// This function tells Swing the children overlap, repaints both correctly
+			public boolean isOptimizedDrawingEnabled() {
+				return false;
+			}
+		};
+		contenedor.setLayout(new OverlayLayout(contenedor));
+		contenedor.add(barra);
+		contenedor.add(pestanas);
+
+		add(contenedor, BorderLayout.CENTER);
 	}
-	
-	public void crearMenu() {
-		
-		JPanel menu = new JPanel();
-		
-		//poner botones a la izquierda
-		menu.setLayout(new FlowLayout(FlowLayout.CENTER, 10, 5));
-		
-		JButton botonResumen = new JButton("Resumen");
-	    JButton botonHabitaciones = new JButton("Habitaciones");
-	    JButton botonReservas = new JButton("Reservas");
-	    JButton botonOcupacion = new JButton("Ocupación");
-	    JButton botonCerrarSesion = new JButton("Cerrar sesión");
-	    
-	    botonResumen.addActionListener(e -> {
-	        cardLayout.show(panelCentral, "Resumen");
-	    });
-
-	    botonHabitaciones.addActionListener(e -> {
-	        cardLayout.show(panelCentral, "Habitaciones");
-	    });
-
-	    botonReservas.addActionListener(e -> {
-	        cardLayout.show(panelCentral, "Reservas");
-	    });
-
-	    botonOcupacion.addActionListener(e -> {
-	        cardLayout.show(panelCentral, "Ocupacion");
-	    });
-	    
-	    botonCerrarSesion.addActionListener(e -> {
-	        LoginWindow ventanaLogin = new LoginWindow();
-	        ventanaLogin.setVisible(true);
-	        dispose();
-	    });
-	    
-	    menu.add(botonResumen);
-	    menu.add(botonHabitaciones);
-	    menu.add(botonReservas);
-	    menu.add(botonOcupacion);
-	    menu.add(botonCerrarSesion);
-	    
-	    add(menu, BorderLayout.NORTH);
-	}
-  
 }

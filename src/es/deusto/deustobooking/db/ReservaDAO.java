@@ -18,14 +18,17 @@ public class ReservaDAO {
     }
 
     public void anadirReserva(Reserva r) throws SQLException {
-        String sqlStatement = "INSERT INTO Reserva VALUES (?, ?, ?, ?, ?, ?)";
+        String sqlStatement = """
+                INSERT INTO Reserva (codigo, cliente, numeroHabitacion, fechaEntrada, fechaSalida, estado)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """;
         try (PreparedStatement ps = conn.prepareStatement(sqlStatement)) {
             ps.setString(1, r.getCodigo());
             ps.setString(2, r.getCliente());
             ps.setInt(3, r.getNumeroHabitacion());
             ps.setString(4, r.getFechaEntrada());
             ps.setString(5, r.getFechaSalida());
-            ps.setBoolean(6, r.isCancelada());
+            ps.setString(6, r.getEstado());
 
             ps.executeUpdate();
         }
@@ -49,7 +52,7 @@ public class ReservaDAO {
                         rs.getInt("numeroHabitacion"),
                         rs.getString("fechaEntrada"),
                         rs.getString("fechaSalida"),
-                        rs.getBoolean("cancelada"));
+                        rs.getString("estado"));
 
                 reservas.add(r);
             }
@@ -58,11 +61,11 @@ public class ReservaDAO {
         return reservas;
     }
 
-    public boolean cambiarEstadoReserva(String codigo, boolean cancelada) throws SQLException {
-        String sql = "UPDATE Reserva SET cancelada = ? WHERE codigo = ?";
+    public boolean cambiarEstadoReserva(String codigo, String estado) throws SQLException {
+        String sql = "UPDATE Reserva SET estado = ? WHERE codigo = ?";
 
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setBoolean(1, cancelada);
+            ps.setString(1, estado);
             ps.setString(2, codigo);
 
             return ps.executeUpdate() > 0;

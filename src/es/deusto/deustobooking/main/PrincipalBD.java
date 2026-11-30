@@ -35,13 +35,13 @@ public class PrincipalBD {
 
             try {
                 Reserva r = new Reserva("PRUEBA-01", "Cliente prueba",
-                        101, "2026-12-10", "2026-12-12", false);
+                        101, "2026-12-10", "2026-12-12", "Pendiente");
 
                 reservaDAO.anadirReserva(r);
 
                 System.out.println("Reservas: " + reservaDAO.obtenerReservas().size());
-                System.out.println("Cancelar: " + reservaDAO.cambiarEstadoReserva("PRUEBA-01", true));
-                System.out.println("Restaurar: " + reservaDAO.cambiarEstadoReserva("PRUEBA-01", false));
+                System.out.println("Confirmar: " + reservaDAO.cambiarEstadoReserva("PRUEBA-01", "Confirmada"));
+                System.out.println("Cancelar: " + reservaDAO.cambiarEstadoReserva("PRUEBA-01", "Cancelada"));
                 System.out.println("Borrar: " + reservaDAO.borrarReserva("PRUEBA-01"));
             } finally {
                 conexionBd.getConnection().rollback();

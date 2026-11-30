@@ -33,28 +33,33 @@ public class ConexionBD {
 
     public void crearTablas() throws SQLException {
 
-        String sql = "CREATE TABLE IF NOT EXISTS Habitacion ("
-                + "numero INTEGER PRIMARY KEY,"
-                + "idHotel INTEGER NOT NULL,"
-                + "tipo TEXT,"
-                + "capacidad INTEGER,"
-                + "precioNoche REAL,"
-                + "disponible INTEGER,"
-                + "FOREIGN KEY (idHotel) REFERENCES Hotel (id));";
+        String sql = """
+                CREATE TABLE IF NOT EXISTS Habitacion (
+                    numero INTEGER PRIMARY KEY,
+                    idHotel INTEGER NOT NULL,
+                    tipo TEXT,
+                    capacidad INTEGER,
+                    precioNoche REAL,
+                    disponible INTEGER,
+                    FOREIGN KEY (idHotel) REFERENCES Hotel (id));
+                """;
 
-        String sql2 = "CREATE TABLE IF NOT EXISTS Reserva ("
-                + "codigo TEXT PRIMARY KEY,"
-                + "cliente TEXT,"
-                + "numeroHabitacion INTEGER NOT NULL,"
-                + "fechaEntrada TEXT,"
-                + "fechaSalida TEXT,"
-                + "cancelada INTEGER DEFAULT 0,"
-                + "FOREIGN KEY (numeroHabitacion) REFERENCES Habitacion(numero));";
-
+        String sql2 = """
+                CREATE TABLE IF NOT EXISTS Reserva (
+                    codigo TEXT PRIMARY KEY,
+                    cliente TEXT,
+                    numeroHabitacion INTEGER NOT NULL,
+                    fechaEntrada TEXT,
+                    fechaSalida TEXT,
+                    estado TEXT NOT NULL DEFAULT 'Pendiente'
+                        CHECK (estado IN ('Pendiente', 'Confirmada', 'Cancelada')),
+                    FOREIGN KEY (numeroHabitacion) REFERENCES Habitacion(numero));
+                """;
         String sql3 = """
                 CREATE TABLE IF NOT EXISTS Hotel (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nombre TEXT NOT NULL,
+                direccion TEXT,
                 ciudad TEXT,
                 estado_prov TEXT,
                 pais TEXT NOT NULL);

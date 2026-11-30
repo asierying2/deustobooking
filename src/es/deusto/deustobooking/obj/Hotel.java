@@ -3,6 +3,7 @@ package es.deusto.deustobooking.obj;
 import java.util.*;
 
 public class Hotel {
+    private int id;
     private String hotelName;
     private String hotelAddress;
     private String hotelCity;
@@ -70,6 +71,10 @@ public class Hotel {
     public void setHotelAddress(String hotelAddress) {
         this.hotelAddress = hotelAddress;
     }
+
+    public int getId() { return id; }
+
+    public void setId(int id) { this.id = id; }
 
     @Override
     public String toString() {

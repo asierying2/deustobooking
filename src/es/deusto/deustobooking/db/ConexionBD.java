@@ -5,9 +5,6 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
-//FUENTE-EXTERNA
-//URL: ChatGPT
-//ADAPTADO: crear primero Hotel y exigir idHotel en las tablas nuevas.
 public class ConexionBD {
 
     private Connection con;

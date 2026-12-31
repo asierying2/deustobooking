@@ -12,9 +12,6 @@ import es.deusto.deustobooking.obj.Habitacion;
 import es.deusto.deustobooking.obj.Hotel;
 import es.deusto.deustobooking.obj.Reserva;
 
-//FUENTE-EXTERNA
-//URL: ChatGPT
-//ADAPTADO: inicialización persistente y transaccional solo cuando las tablas están vacías.
 public class PrincipalBD {
 
     public static void main(String[] args) {

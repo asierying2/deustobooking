@@ -5,6 +5,9 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
+//FUENTE-EXTERNA
+//URL: ChatGPT
+//ADAPTADO: crear primero Hotel y exigir idHotel en las tablas nuevas.
 public class ConexionBD {
 
     private Connection con;
@@ -35,7 +38,7 @@ public class ConexionBD {
         String sql = """
                 CREATE TABLE IF NOT EXISTS Habitacion (
                     numero INTEGER PRIMARY KEY,
-                    idHotel INTEGER,
+                    idHotel INTEGER NOT NULL,
                     tipo TEXT,
                     capacidad INTEGER,
                     precioNoche REAL,
@@ -65,15 +68,15 @@ public class ConexionBD {
                 pais TEXT NOT NULL);
                 """;
 
+        try (PreparedStatement ps = con.prepareStatement(sql3)) {
+            ps.execute();
+        }
+
         try (PreparedStatement ps = con.prepareStatement(sql)) {
             ps.execute();
         }
 
         try (PreparedStatement ps = con.prepareStatement(sql2)) {
-            ps.execute();
-        }
-        
-        try (PreparedStatement ps = con.prepareStatement(sql3)) {
             ps.execute();
         }
     }

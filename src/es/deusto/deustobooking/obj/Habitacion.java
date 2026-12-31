@@ -1,8 +1,12 @@
 package es.deusto.deustobooking.obj;
 
+//FUENTE-EXTERNA
+//URL: ChatGPT
+//ADAPTADO: asociación con Hotel manteniendo el constructor del prototipo.
 public class Habitacion {
 
     private final int numero;
+    private int idHotel;
     private String tipo;
     private int capacidad;
     private double precioNoche;
@@ -18,6 +22,23 @@ public class Habitacion {
         setCapacidad(capacidad);
         setPrecioNoche(precioNoche);
         this.disponible = disponible;
+    }
+
+    public Habitacion(int numero, int idHotel, String tipo, int capacidad,
+            double precioNoche, boolean disponible) {
+        this(numero, tipo, capacidad, precioNoche, disponible);
+        setIdHotel(idHotel);
+    }
+
+    public int getIdHotel() {
+        return idHotel;
+    }
+
+    public void setIdHotel(int idHotel) {
+        if (idHotel <= 0) {
+            throw new IllegalArgumentException("El identificador del hotel debe ser positivo.");
+        }
+        this.idHotel = idHotel;
     }
 
     public int getNumero() { return numero; }

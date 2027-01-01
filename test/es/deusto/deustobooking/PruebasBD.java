@@ -16,6 +16,9 @@ import es.deusto.deustobooking.obj.Habitacion;
 import es.deusto.deustobooking.obj.Hotel;
 import es.deusto.deustobooking.obj.Reserva;
 
+//FUENTE-EXTERNA
+//URL: ChatGPT
+//ADAPTADO: comprobaciones de integración con ficheros temporales, sin modificar la BD del proyecto.
 public class PruebasBD {
 
     private static int comprobaciones = 0;

@@ -27,6 +27,9 @@ import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 
+//FUENTE-EXTERNA
+//URL: ChatGPT
+//ADAPTADO: conectar el resumen existente con SQLite y conservar su contador recursivo.
 public class ResumenAdminPanel extends JPanel {
 
     private static final long serialVersionUID = 1L;

@@ -9,9 +9,6 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-//FUENTE-EXTERNA
-//URL: ChatGPT
-//ADAPTADO: guardar y recuperar idHotel en las operaciones de habitaciones.
 public class HabitacionesDAO {
     private final Connection con;
 
@@ -68,9 +65,6 @@ public class HabitacionesDAO {
 
         return habitaciones;
     }
-    //FUENTE-EXTERNA
-    //URL: ChatGPT
-    //ADAPTADO: guardar también la relación con Hotel.
     public boolean modificarHabitacion(Habitacion h) throws SQLException {
         if (h.getIdHotel() <= 0) {
             throw new SQLException("Selecciona un hotel antes de modificar la habitación.");
@@ -86,6 +80,15 @@ public class HabitacionesDAO {
             ps.setInt(5, h.getIdHotel());
             ps.setInt(6, h.getNumero());
 
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    public boolean darDeBajaHabitacion(int numero) throws SQLException {
+        String sql = "UPDATE Habitacion SET disponible = 0 WHERE numero = ? AND disponible = 1";
+
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, numero);
             return ps.executeUpdate() > 0;
         }
     }

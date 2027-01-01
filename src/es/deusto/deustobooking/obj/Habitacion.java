@@ -1,8 +1,5 @@
 package es.deusto.deustobooking.obj;
 
-//FUENTE-EXTERNA
-//URL: ChatGPT
-//ADAPTADO: asociación con Hotel manteniendo el constructor del prototipo.
 public class Habitacion {
 
     private final int numero;

@@ -35,9 +35,6 @@ public class ReservaDAO {
 
 
     }
-    //FUENTE-EXTERNA
-    //URL: ChatGPT
-    //SIN-CAMBIOS
     public List<Reserva> obtenerReservas() throws SQLException {
         List<Reserva> reservas = new ArrayList<>();
         String sql = "SELECT * FROM Reserva";
